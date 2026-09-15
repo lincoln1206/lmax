@@ -1,0 +1,24 @@
+{
+  "name": "L. Max Serviços de T.I. LTDA",
+  "short_name": "L. Max",
+  "description": "Empresa brasileira de tecnologia especializada em desenvolvimento de software, aplicações web e integrações de sistemas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

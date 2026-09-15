@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lmax-ti.com/sitemap.xml
+Host: https://lmax-ti.com
