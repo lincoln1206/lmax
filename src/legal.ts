@@ -1,6 +1,9 @@
 import "./styles.css";
 
 document.documentElement.classList.add("js");
+void import("./universe/mount").then(({ mountUniverse }) => {
+  mountUniverse(document.getElementById("universe"));
+});
 
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");

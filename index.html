@@ -11,7 +11,7 @@
     <link rel="canonical" href="https://lmax-ti.com/" />
     <meta name="robots" content="index,follow" />
     <meta name="author" content="L. Max Serviços de T.I. LTDA" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#020617" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="L. Max Serviços de T.I. LTDA" />
@@ -31,7 +31,8 @@
       content="Desenvolvimento de software, sistemas web e integrações para operações reais."
     />
     <meta name="twitter:image" content="https://lmax-ti.com/og.png" />
-    <link rel="icon" href="/logo-mark.png" type="image/png" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/logo-mark.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>document.documentElement.classList.add("js");</script>
@@ -103,11 +104,18 @@
     </script>
   </head>
   <body>
+    <div id="universe" class="universe" aria-hidden="true"></div>
+    <div class="universe-veil" aria-hidden="true"></div>
+    <div class="universe-orbs" aria-hidden="true">
+      <i class="orb orb-1"></i>
+      <i class="orb orb-2"></i>
+      <i class="orb orb-3"></i>
+    </div>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <header class="header" data-header>
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="L. Max Serviços de T.I. LTDA">
-          <img src="/logo.png" alt="L. Max Serviços de T.I. LTDA" width="72" height="72" />
+          <img src="/logo-mark.png" alt="L. Max Serviços de T.I. LTDA" width="52" height="52" />
         </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu">
           Menu
@@ -126,9 +134,13 @@
     <main id="conteudo">
       <section class="hero">
         <div class="wrap hero-grid">
+          <div class="hero-mark">
+            <div class="hero-logo-glow"></div>
+            <img class="hero-logo" src="/logo-mark.png" alt="L. Max Serviços de T.I. LTDA" width="420" height="420" />
+          </div>
           <div>
             <p class="eyebrow">L. Max Serviços de T.I. LTDA</p>
-            <h1>Tecnologia com precisão institucional.</h1>
+            <h1>Tecnologia que transforma ideias em soluções.</h1>
             <p class="lead">
               Desenvolvemos software, aplicações web e integrações de sistemas para empresas que precisam de
               operação estável, arquitetura clara e entrega em produção — sem improvisar o essencial.
@@ -310,7 +322,7 @@
                 <a class="btn btn-ghost" href="https://taskin-app.com" rel="noopener noreferrer" target="_blank">Abrir taskin-app.com</a>
               </div>
             </div>
-            <div>
+            <div class="device-stage" data-tilt>
               <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>taskin-app.com</span></div>
                 <picture>
@@ -348,7 +360,7 @@
                 <a class="btn btn-ghost" href="https://bioclean-dlb4.onrender.com" rel="noopener noreferrer" target="_blank">Abrir BioClean</a>
               </div>
             </div>
-            <div>
+            <div class="device-stage" data-tilt>
               <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>bioclean-dlb4.onrender.com</span></div>
                 <picture>
@@ -391,7 +403,8 @@
             <span><img src="/tech/docker.png" alt="" width="28" height="28" />Docker</span>
             <span><img src="/tech/render.png" alt="" width="28" height="28" />Render</span>
             <span><img src="/tech/cloudflare.png" alt="" width="28" height="28" />Cloudflare</span>
-            <span><img src="/tech/mercadopago.png" alt="" width="28" height="28" />PIX</span>
+            <span><img src="/tech/pix.png" alt="" width="28" height="28" />PIX</span>
+            <span><img src="/tech/gateway.png" alt="" width="28" height="28" />Gateways</span>
             <span><img src="/tech/twilio.png" alt="" width="28" height="28" />Twilio</span>
             <span><img src="/tech/windows.png" alt="" width="28" height="28" />WPF</span>
           </div>
@@ -474,7 +487,7 @@
     <footer class="footer">
       <div class="wrap footer-grid">
         <div>
-          <img src="/logo.png" alt="L. Max Serviços de T.I. LTDA" width="160" height="160" class="footer-logo" />
+          <img src="/logo-mark.png" alt="L. Max Serviços de T.I. LTDA" width="160" height="160" class="footer-logo" />
           <p>CNPJ 52.576.997/0001-26 · São Paulo/SP</p>
           <p>Rua Dom José de Barros, 51, Sala 73 I, República, CEP 01038-100</p>
         </div>
