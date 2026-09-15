@@ -106,12 +106,10 @@
   <body>
     <div id="universe" class="universe" aria-hidden="true"></div>
     <div class="universe-veil" aria-hidden="true"></div>
-    <div class="universe-orbs" aria-hidden="true">
-      <i class="orb orb-1"></i>
-      <i class="orb orb-2"></i>
-      <i class="orb orb-3"></i>
-    </div>
+    <div class="universe-atmosphere" aria-hidden="true"></div>
+    <div class="universe-grain" aria-hidden="true"></div>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <div class="nav-scrim" data-nav-scrim hidden></div>
     <header class="header" data-header>
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="L. Max Serviços de T.I. LTDA">
@@ -136,16 +134,16 @@
         <div class="wrap hero-grid">
           <div class="hero-mark">
             <div class="hero-logo-glow"></div>
-            <img class="hero-logo" src="/logo-mark.png" alt="L. Max Serviços de T.I. LTDA" width="420" height="420" />
+            <img class="hero-logo" src="/logo-mark.png" alt="L. Max Serviços de T.I. LTDA" width="420" height="420" fetchpriority="high" decoding="async" />
           </div>
-          <div>
-            <p class="eyebrow">L. Max Serviços de T.I. LTDA</p>
-            <h1>Tecnologia que transforma ideias em soluções.</h1>
-            <p class="lead">
+          <div class="hero-copy" data-reveal>
+            <p class="eyebrow" data-in>L. Max Serviços de T.I. LTDA</p>
+            <h1 data-in>Tecnologia que transforma ideias em soluções.</h1>
+            <p class="lead" data-in>
               Desenvolvemos software, aplicações web e integrações de sistemas para empresas que precisam de
               operação estável, arquitetura clara e entrega em produção — sem improvisar o essencial.
             </p>
-            <div class="hero-actions">
+            <div class="hero-actions" data-in>
               <a class="btn btn-primary" href="mailto:lincoln@lmax-ti.com?subject=Projeto%20com%20a%20L.%20Max">Fale sobre seu projeto</a>
               <a class="btn btn-ghost" href="#projetos">Ver projetos reais</a>
             </div>
@@ -327,14 +325,14 @@
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>taskin-app.com</span></div>
                 <picture>
                   <source type="image/webp" srcset="/cases/taskin-home.webp" />
-                  <img src="/cases/taskin-home.jpg" alt="Tela inicial do TaskIn com escolha entre contratante e prestador" width="1440" height="810" loading="lazy" />
+                  <img src="/cases/taskin-home.jpg" alt="Tela inicial do TaskIn com escolha entre contratante e prestador" width="1440" height="810" loading="lazy" decoding="async" />
                 </picture>
               </div>
-              <div class="browser" style="margin-top: 16px">
+              <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>taskin-app.com/tasker/login</span></div>
                 <picture>
                   <source type="image/webp" srcset="/cases/taskin-tasker.webp" />
-                  <img src="/cases/taskin-tasker.jpg" alt="Tela de acesso do prestador no TaskIn" width="1440" height="810" loading="lazy" />
+                  <img src="/cases/taskin-tasker.jpg" alt="Tela de acesso do prestador no TaskIn" width="1440" height="810" loading="lazy" decoding="async" />
                 </picture>
               </div>
             </div>
@@ -365,14 +363,14 @@
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>bioclean-dlb4.onrender.com</span></div>
                 <picture>
                   <source type="image/webp" srcset="/cases/bioclean-home.webp" />
-                  <img src="/cases/bioclean-home.jpg" alt="Página inicial da plataforma BioClean de acesso inteligente" width="1440" height="800" loading="lazy" />
+                  <img src="/cases/bioclean-home.jpg" alt="Página inicial da plataforma BioClean de acesso inteligente" width="1440" height="800" loading="lazy" decoding="async" />
                 </picture>
               </div>
-              <div class="browser" style="margin-top: 16px">
+              <div class="browser">
                 <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>bioclean-dlb4.onrender.com/cadastro</span></div>
                 <picture>
                   <source type="image/webp" srcset="/cases/bioclean-cadastro.webp" />
-                  <img src="/cases/bioclean-cadastro.jpg" alt="Fluxo de cadastro da BioClean com dados, selfie e consentimento" width="1440" height="800" loading="lazy" />
+                  <img src="/cases/bioclean-cadastro.jpg" alt="Fluxo de cadastro da BioClean com dados, selfie e consentimento" width="1440" height="800" loading="lazy" decoding="async" />
                 </picture>
               </div>
             </div>
@@ -475,7 +473,7 @@
               <dt>Telefone</dt>
               <dd><a href="tel:+5583986181127">+55 83 98618-1127</a></dd>
             </dl>
-            <p class="muted" style="margin-top: 24px">
+            <p class="muted contact-note">
               Os dados cadastrais reproduzidos nesta página são informações públicas da Receita Federal. O e-mail e
               o telefone exibidos são os canais institucionais atuais da empresa.
             </p>
