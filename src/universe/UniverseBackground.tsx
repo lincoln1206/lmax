@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Stars } from "@react-three/drei";
+import { Sparkles, Stars } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 
@@ -8,19 +8,21 @@ type Quality = {
   mid: number;
   near: number;
   galaxy: number;
-  shooting: boolean;
+  sparkles: number;
+  comets: number;
+  meteors: number;
 };
 
 function qualityForDevice(): Quality {
   const mobile = window.matchMedia("(max-width: 980px)").matches;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
-    return { far: 400, mid: 0, near: 0, galaxy: 180, shooting: false };
+    return { far: 500, mid: 0, near: 0, galaxy: 180, sparkles: 0, comets: 0, meteors: 0 };
   }
   if (mobile) {
-    return { far: 900, mid: 280, near: 80, galaxy: 320, shooting: false };
+    return { far: 900, mid: 320, near: 90, galaxy: 280, sparkles: 18, comets: 1, meteors: 1 };
   }
-  return { far: 2800, mid: 1100, near: 360, galaxy: 1400, shooting: true };
+  return { far: 2600, mid: 1200, near: 420, galaxy: 1100, sparkles: 48, comets: 3, meteors: 3 };
 }
 
 function useMouseParallax(enabled: boolean) {
@@ -37,7 +39,27 @@ function useMouseParallax(enabled: boolean) {
   return target;
 }
 
-function StarField({ quality, mouse, reduceMotion }: { quality: Quality; mouse: RefObject<{ x: number; y: number }>; reduceMotion: boolean }) {
+function CameraDrift({ enabled }: { enabled: boolean }) {
+  useFrame(({ camera, clock }) => {
+    if (!enabled) return;
+    const t = clock.elapsedTime;
+    camera.position.x = Math.sin(t * 0.06) * 1.15;
+    camera.position.y = Math.cos(t * 0.045) * 0.42;
+    camera.position.z = 8 + Math.sin(t * 0.03) * 0.35;
+    camera.lookAt(0, 0.2, 0);
+  });
+  return null;
+}
+
+function StarField({
+  quality,
+  mouse,
+  reduceMotion,
+}: {
+  quality: Quality;
+  mouse: RefObject<{ x: number; y: number }>;
+  reduceMotion: boolean;
+}) {
   const far = useRef<THREE.Group>(null);
   const mid = useRef<THREE.Group>(null);
   const near = useRef<THREE.Group>(null);
@@ -49,26 +71,39 @@ function StarField({ quality, mouse, reduceMotion }: { quality: Quality; mouse: 
     current.current.y += (mouse.current.y - current.current.y) * lerp;
     const x = current.current.x;
     const y = current.current.y;
-    if (far.current) far.current.rotation.set(y * -0.01, x * -0.012, 0);
-    if (mid.current) mid.current.rotation.set(y * -0.03, x * -0.035, 0);
-    if (near.current) near.current.position.set(x * 0.18, y * -0.14, 0);
+    const drift = reduceMotion ? 0 : delta;
+
+    if (far.current) {
+      far.current.rotation.y += drift * 0.018;
+      far.current.rotation.x = y * -0.012 + Math.sin(far.current.rotation.y * 0.4) * 0.04;
+      far.current.rotation.z = x * -0.008;
+    }
+    if (mid.current) {
+      mid.current.rotation.y += drift * 0.032;
+      mid.current.rotation.x = y * -0.028;
+    }
+    if (near.current) {
+      near.current.rotation.y += drift * 0.048;
+      near.current.position.x = x * 0.22;
+      near.current.position.y = y * -0.16;
+    }
   });
 
-  const speed = reduceMotion ? 0 : 0.22;
+  const speed = reduceMotion ? 0 : 1.05;
 
   return (
     <>
       <group ref={far}>
-        <Stars radius={140} depth={70} count={quality.far} factor={3.4} saturation={0} fade speed={speed * 0.7} />
+        <Stars radius={140} depth={80} count={quality.far} factor={3.6} saturation={0} fade speed={speed * 0.65} />
       </group>
       {quality.mid > 0 ? (
         <group ref={mid}>
-          <Stars radius={90} depth={48} count={quality.mid} factor={4.2} saturation={0} fade speed={speed} />
+          <Stars radius={90} depth={50} count={quality.mid} factor={4.6} saturation={0} fade speed={speed} />
         </group>
       ) : null}
       {quality.near > 0 ? (
         <group ref={near}>
-          <Stars radius={46} depth={28} count={quality.near} factor={5.2} saturation={0} fade speed={speed * 1.15} />
+          <Stars radius={48} depth={30} count={quality.near} factor={5.6} saturation={0} fade speed={speed * 1.25} />
         </group>
       ) : null}
     </>
@@ -78,7 +113,7 @@ function StarField({ quality, mouse, reduceMotion }: { quality: Quality; mouse: 
 function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: boolean }) {
   const points = useRef<THREE.Points>(null);
   const material = useRef<THREE.PointsMaterial>(null);
-  const scroll = useRef(0.06);
+  const scroll = useRef(0.08);
 
   const geometry = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -112,8 +147,8 @@ function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: bool
     const onScroll = () => {
       const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
       const p = window.scrollY / max;
-      if (p < 0.5) scroll.current = 0.04 + p * 0.12;
-      else scroll.current = 0.1 - (p - 0.5) * 0.08;
+      if (p < 0.5) scroll.current = 0.05 + p * 0.12;
+      else scroll.current = 0.11 - (p - 0.5) * 0.08;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -122,7 +157,7 @@ function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: bool
 
   useFrame((_, delta) => {
     if (!points.current || !material.current) return;
-    if (!reduceMotion) points.current.rotation.y += delta * 0.012;
+    if (!reduceMotion) points.current.rotation.y += delta * 0.035;
     material.current.opacity += (scroll.current - material.current.opacity) * 0.04;
   });
 
@@ -131,9 +166,9 @@ function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: bool
       <pointsMaterial
         ref={material}
         vertexColors
-        size={0.085}
+        size={0.1}
         transparent
-        opacity={0.06}
+        opacity={0.08}
         depthWrite={false}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
@@ -142,16 +177,82 @@ function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: bool
   );
 }
 
-function ShootingStar({ enabled }: { enabled: boolean }) {
+function Comet({ seed, length }: { seed: number; length: number }) {
+  const head = useRef<THREE.Mesh>(null);
+  const points = useRef<THREE.Points>(null);
+  const initialized = useRef(false);
+
+  const geometry = useMemo(() => {
+    const positions = new Float32Array(length * 3);
+    const colors = new Float32Array(length * 3);
+    const headColor = new THREE.Color("#e8fbff");
+    const tailColor = new THREE.Color("#0a4fff");
+    for (let i = 0; i < length; i++) {
+      const t = i / length;
+      const c = headColor.clone().lerp(tailColor, t);
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return geo;
+  }, [length]);
+
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime * (0.16 + seed * 0.03) + seed * 9.4;
+    const x = Math.cos(t) * (10.5 + seed * 1.8) + Math.sin(t * 0.35) * 1.6;
+    const y = Math.sin(t * 0.82) * (4.6 - seed * 0.35) + 1.1;
+    const z = -8.5 - Math.cos(t * 0.55) * 3.2;
+    const pos = geometry.attributes.position as THREE.BufferAttribute;
+
+    if (!initialized.current) {
+      for (let i = 0; i < length; i++) pos.setXYZ(i, x, y, z);
+      initialized.current = true;
+    } else {
+      for (let i = length - 1; i > 0; i--) {
+        pos.setXYZ(i, pos.getX(i - 1), pos.getY(i - 1), pos.getZ(i - 1));
+      }
+      pos.setXYZ(0, x, y, z);
+    }
+    pos.needsUpdate = true;
+    if (head.current) head.current.position.set(x, y, z);
+  });
+
+  return (
+    <group>
+      <mesh ref={head}>
+        <sphereGeometry args={[0.12, 12, 12]} />
+        <meshBasicMaterial color="#f2ffff" transparent opacity={0.95} />
+      </mesh>
+      <points ref={points} geometry={geometry}>
+        <pointsMaterial
+          vertexColors
+          size={0.28}
+          transparent
+          opacity={0.72}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          sizeAttenuation
+        />
+      </points>
+    </group>
+  );
+}
+
+function Meteor({ delay, enabled }: { delay: number; enabled: boolean }) {
+  const head = useRef<THREE.Mesh>(null);
   const line = useRef<THREE.Line>(null);
   const life = useRef(-1);
-  const next = useRef(8 + Math.random() * 10);
+  const next = useRef(delay);
+  const origin = useRef({ x: 0, y: 0, z: -12 });
 
   const object = useMemo(() => {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
     const mat = new THREE.LineBasicMaterial({
-      color: "#9fefff",
+      color: "#b9f6ff",
       transparent: true,
       opacity: 0,
       depthWrite: false,
@@ -164,42 +265,82 @@ function ShootingStar({ enabled }: { enabled: boolean }) {
     const geometry = line.current.geometry;
     const material = line.current.material as THREE.LineBasicMaterial;
     next.current -= delta;
+
     if (life.current < 0 && next.current <= 0) {
       life.current = 0;
-      next.current = 16 + Math.random() * 14;
-      const startX = -18 + Math.random() * 10;
-      const startY = 8 + Math.random() * 6;
+      next.current = 4.5 + Math.random() * 6;
+      origin.current = {
+        x: -20 + Math.random() * 14,
+        y: 4 + Math.random() * 8,
+        z: -10 - Math.random() * 6,
+      };
       const pos = geometry.attributes.position as THREE.BufferAttribute;
-      pos.setXYZ(0, startX, startY, -12);
-      pos.setXYZ(1, startX, startY, -12);
+      pos.setXYZ(0, origin.current.x, origin.current.y, origin.current.z);
+      pos.setXYZ(1, origin.current.x, origin.current.y, origin.current.z);
       pos.needsUpdate = true;
-      material.opacity = 0.38;
+      material.opacity = 0.9;
     }
+
     if (life.current >= 0) {
       life.current += delta;
-      const t = life.current / 0.5;
+      const t = Math.min(life.current / 0.72, 1);
+      const x = origin.current.x + t * 16;
+      const y = origin.current.y - t * 6.5;
+      const z = origin.current.z;
       const pos = geometry.attributes.position as THREE.BufferAttribute;
-      const x0 = pos.getX(0);
-      const y0 = pos.getY(0);
-      pos.setXYZ(1, x0 + t * 11, y0 - t * 4.5, -12);
+      pos.setXYZ(0, x, y, z);
+      pos.setXYZ(1, x - 3.8, y + 1.6, z);
       pos.needsUpdate = true;
-      material.opacity = Math.max(0, 0.35 * (1 - t));
-      if (t >= 1) life.current = -1;
+      if (head.current) {
+        head.current.position.set(x, y, z);
+        head.current.visible = true;
+        (head.current.material as THREE.MeshBasicMaterial).opacity = 0.95 * (1 - t * 0.35);
+      }
+      material.opacity = Math.max(0, 0.85 * (1 - t));
+      if (t >= 1) {
+        life.current = -1;
+        if (head.current) head.current.visible = false;
+      }
     }
   });
 
-  return <primitive object={object} ref={line} />;
+  return (
+    <group>
+      <mesh ref={head} visible={false}>
+        <sphereGeometry args={[0.07, 10, 10]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
+      </mesh>
+      <primitive object={object} ref={line} />
+    </group>
+  );
 }
 
 function Scene({ quality, reduceMotion }: { quality: Quality; reduceMotion: boolean }) {
   const parallax = !reduceMotion && window.matchMedia("(pointer: fine)").matches && window.innerWidth > 980;
   const mouse = useMouseParallax(parallax);
+
   return (
     <>
       <color attach="background" args={["#020617"]} />
+      <CameraDrift enabled={!reduceMotion} />
       <StarField quality={quality} mouse={mouse} reduceMotion={reduceMotion} />
       <GalaxyGlow count={quality.galaxy} reduceMotion={reduceMotion} />
-      <ShootingStar enabled={quality.shooting && !reduceMotion} />
+      {quality.sparkles > 0 ? (
+        <Sparkles
+          count={quality.sparkles}
+          scale={[38, 18, 18]}
+          size={2.4}
+          speed={0.55}
+          opacity={0.28}
+          color="#9fefff"
+        />
+      ) : null}
+      {Array.from({ length: quality.comets }, (_, index) => (
+        <Comet key={`comet-${index}`} seed={index + 1} length={index === 0 ? 88 : 68} />
+      ))}
+      {Array.from({ length: quality.meteors }, (_, index) => (
+        <Meteor key={`meteor-${index}`} delay={2 + index * 2.4} enabled={!reduceMotion} />
+      ))}
     </>
   );
 }
