@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Sparkles, Stars } from "@react-three/drei";
+import { Sparkles, Stars, Trail } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 
@@ -22,7 +22,7 @@ function qualityForDevice(): Quality {
   if (mobile) {
     return { far: 900, mid: 320, near: 90, galaxy: 280, sparkles: 18, comets: 1, meteors: 1 };
   }
-  return { far: 2600, mid: 1200, near: 420, galaxy: 1100, sparkles: 48, comets: 3, meteors: 3 };
+  return { far: 2600, mid: 1200, near: 420, galaxy: 1100, sparkles: 48, comets: 2, meteors: 2 };
 }
 
 function useMouseParallax(enabled: boolean) {
@@ -177,141 +177,85 @@ function GalaxyGlow({ count, reduceMotion }: { count: number; reduceMotion: bool
   );
 }
 
-function Comet({ seed, length }: { seed: number; length: number }) {
+function DistantComet({ seed }: { seed: number }) {
   const head = useRef<THREE.Mesh>(null);
-  const points = useRef<THREE.Points>(null);
-  const initialized = useRef(false);
-
-  const geometry = useMemo(() => {
-    const positions = new Float32Array(length * 3);
-    const colors = new Float32Array(length * 3);
-    const headColor = new THREE.Color("#e8fbff");
-    const tailColor = new THREE.Color("#0a4fff");
-    for (let i = 0; i < length; i++) {
-      const t = i / length;
-      const c = headColor.clone().lerp(tailColor, t);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    return geo;
-  }, [length]);
 
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime * (0.16 + seed * 0.03) + seed * 9.4;
-    const x = Math.cos(t) * (10.5 + seed * 1.8) + Math.sin(t * 0.35) * 1.6;
-    const y = Math.sin(t * 0.82) * (4.6 - seed * 0.35) + 1.1;
-    const z = -8.5 - Math.cos(t * 0.55) * 3.2;
-    const pos = geometry.attributes.position as THREE.BufferAttribute;
-
-    if (!initialized.current) {
-      for (let i = 0; i < length; i++) pos.setXYZ(i, x, y, z);
-      initialized.current = true;
-    } else {
-      for (let i = length - 1; i > 0; i--) {
-        pos.setXYZ(i, pos.getX(i - 1), pos.getY(i - 1), pos.getZ(i - 1));
-      }
-      pos.setXYZ(0, x, y, z);
-    }
-    pos.needsUpdate = true;
-    if (head.current) head.current.position.set(x, y, z);
+    if (!head.current) return;
+    const t = clock.elapsedTime * (0.07 + seed * 0.012) + seed * 8.2;
+    head.current.position.set(
+      Math.cos(t) * (22 + seed * 5),
+      Math.sin(t * 0.68) * (8 + seed * 0.8) - 0.6,
+      -28 - seed * 5 + Math.sin(t * 0.28) * 1.4,
+    );
   });
 
   return (
-    <group>
+    <Trail
+      width={0.012}
+      length={7}
+      decay={1.15}
+      color="#5aa8e6"
+      attenuation={(width) => width * width * 0.45}
+    >
       <mesh ref={head}>
-        <sphereGeometry args={[0.12, 12, 12]} />
-        <meshBasicMaterial color="#f2ffff" transparent opacity={0.95} />
+        <sphereGeometry args={[0.012, 8, 8]} />
+        <meshBasicMaterial color="#c5e8ff" transparent opacity={0.38} depthWrite={false} />
       </mesh>
-      <points ref={points} geometry={geometry}>
-        <pointsMaterial
-          vertexColors
-          size={0.28}
-          transparent
-          opacity={0.72}
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          sizeAttenuation
-        />
-      </points>
-    </group>
+    </Trail>
   );
 }
 
-function Meteor({ delay, enabled }: { delay: number; enabled: boolean }) {
+function ShootingStar({ delay, enabled }: { delay: number; enabled: boolean }) {
   const head = useRef<THREE.Mesh>(null);
-  const line = useRef<THREE.Line>(null);
   const life = useRef(-1);
   const next = useRef(delay);
-  const origin = useRef({ x: 0, y: 0, z: -12 });
-
-  const object = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
-    const mat = new THREE.LineBasicMaterial({
-      color: "#b9f6ff",
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-    });
-    return new THREE.Line(geo, mat);
-  }, []);
+  const origin = useRef({ x: 0, y: 0, z: -22 });
 
   useFrame((_, delta) => {
-    if (!enabled || !line.current) return;
-    const geometry = line.current.geometry;
-    const material = line.current.material as THREE.LineBasicMaterial;
+    if (!enabled || !head.current) return;
     next.current -= delta;
 
     if (life.current < 0 && next.current <= 0) {
       life.current = 0;
-      next.current = 4.5 + Math.random() * 6;
+      next.current = 9 + Math.random() * 12;
       origin.current = {
-        x: -20 + Math.random() * 14,
-        y: 4 + Math.random() * 8,
-        z: -10 - Math.random() * 6,
+        x: -22 + Math.random() * 10,
+        y: 5 + Math.random() * 7,
+        z: -20 - Math.random() * 8,
       };
-      const pos = geometry.attributes.position as THREE.BufferAttribute;
-      pos.setXYZ(0, origin.current.x, origin.current.y, origin.current.z);
-      pos.setXYZ(1, origin.current.x, origin.current.y, origin.current.z);
-      pos.needsUpdate = true;
-      material.opacity = 0.9;
+      head.current.visible = true;
     }
 
     if (life.current >= 0) {
       life.current += delta;
-      const t = Math.min(life.current / 0.72, 1);
-      const x = origin.current.x + t * 16;
-      const y = origin.current.y - t * 6.5;
-      const z = origin.current.z;
-      const pos = geometry.attributes.position as THREE.BufferAttribute;
-      pos.setXYZ(0, x, y, z);
-      pos.setXYZ(1, x - 3.8, y + 1.6, z);
-      pos.needsUpdate = true;
-      if (head.current) {
-        head.current.position.set(x, y, z);
-        head.current.visible = true;
-        (head.current.material as THREE.MeshBasicMaterial).opacity = 0.95 * (1 - t * 0.35);
-      }
-      material.opacity = Math.max(0, 0.85 * (1 - t));
+      const t = Math.min(life.current / 0.48, 1);
+      head.current.position.set(
+        origin.current.x + t * 15,
+        origin.current.y - t * 5.2,
+        origin.current.z,
+      );
+      (head.current.material as THREE.MeshBasicMaterial).opacity = 0.42 * (1 - t);
       if (t >= 1) {
         life.current = -1;
-        if (head.current) head.current.visible = false;
+        head.current.visible = false;
       }
     }
   });
 
   return (
-    <group>
-      <mesh ref={head} visible={false}>
-        <sphereGeometry args={[0.07, 10, 10]} />
-        <meshBasicMaterial color="#ffffff" transparent opacity={0.9} />
+    <Trail
+      width={0.008}
+      length={4}
+      decay={1.6}
+      color="#8ecfff"
+      attenuation={(width) => width * width}
+    >
+      <mesh ref={head} visible={false} position={[0, 40, -40]}>
+        <sphereGeometry args={[0.01, 6, 6]} />
+        <meshBasicMaterial color="#dff4ff" transparent opacity={0.4} depthWrite={false} />
       </mesh>
-      <primitive object={object} ref={line} />
-    </group>
+    </Trail>
   );
 }
 
@@ -336,10 +280,10 @@ function Scene({ quality, reduceMotion }: { quality: Quality; reduceMotion: bool
         />
       ) : null}
       {Array.from({ length: quality.comets }, (_, index) => (
-        <Comet key={`comet-${index}`} seed={index + 1} length={index === 0 ? 88 : 68} />
+        <DistantComet key={`comet-${index}`} seed={index + 1} />
       ))}
       {Array.from({ length: quality.meteors }, (_, index) => (
-        <Meteor key={`meteor-${index}`} delay={2 + index * 2.4} enabled={!reduceMotion} />
+        <ShootingStar key={`meteor-${index}`} delay={3 + index * 5} enabled={!reduceMotion} />
       ))}
     </>
   );
