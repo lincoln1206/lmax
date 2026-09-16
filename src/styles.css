@@ -345,7 +345,8 @@ main,
   transform: scaleX(1);
 }
 
-.nav a.btn-primary {
+.nav a.btn-primary,
+.nav a.btn-whatsapp {
   color: #fff;
 }
 
@@ -407,7 +408,8 @@ main,
   box-shadow: 0 10px 24px rgba(10, 79, 255, 0.26);
 }
 
-.nav a.btn-primary:hover {
+.nav a.btn-primary:hover,
+.nav a.btn-whatsapp:hover {
   color: #fff;
 }
 
@@ -419,6 +421,32 @@ main,
 
 .btn-ghost:hover {
   border-color: var(--line-hover);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-whatsapp {
+  background: #128c7e;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(18, 140, 126, 0.22);
+}
+
+.btn-whatsapp:hover {
+  color: #fff;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(18, 140, 126, 0.28);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .hero {
@@ -1147,6 +1175,14 @@ html.js .hero-mark {
 
   .cta {
     padding: 36px 22px;
+  }
+
+  .cta-actions {
+    justify-content: stretch;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
   }
 
   .card:hover,
