@@ -117,9 +117,9 @@ html[data-atmosphere="end"] .universe-veil {
 
 .universe-atmosphere {
   background:
-    radial-gradient(ellipse 72% 48% at 8% 78%, rgba(10, 79, 255, 0.07), transparent 72%),
-    radial-gradient(ellipse 58% 62% at 92% 24%, rgba(0, 170, 210, 0.045), transparent 70%),
-    radial-gradient(ellipse 90% 42% at 48% 108%, rgba(4, 16, 40, 0.55), transparent 68%);
+    radial-gradient(ellipse 80% 56% at 10% 82%, rgba(10, 79, 255, 0.08) 0%, rgba(10, 79, 255, 0.03) 42%, rgba(10, 79, 255, 0) 74%),
+    radial-gradient(ellipse 64% 68% at 90% 22%, rgba(0, 170, 210, 0.04) 0%, rgba(0, 170, 210, 0) 70%),
+    radial-gradient(ellipse 96% 48% at 50% 110%, rgba(4, 16, 40, 0.5) 0%, rgba(4, 16, 40, 0) 72%);
   opacity: 0.9;
   transition: opacity 1.6s ease;
 }
@@ -131,9 +131,9 @@ html[data-atmosphere="mid"] .universe-atmosphere {
 html[data-atmosphere="cases"] .universe-atmosphere {
   opacity: 1;
   background:
-    radial-gradient(ellipse 64% 50% at 18% 70%, rgba(10, 79, 255, 0.05), transparent 74%),
-    radial-gradient(ellipse 50% 55% at 84% 38%, rgba(0, 207, 255, 0.05), transparent 72%),
-    radial-gradient(ellipse 90% 42% at 48% 108%, rgba(4, 16, 40, 0.5), transparent 68%);
+    radial-gradient(ellipse 70% 54% at 16% 72%, rgba(10, 79, 255, 0.05) 0%, rgba(10, 79, 255, 0) 76%),
+    radial-gradient(ellipse 56% 58% at 86% 36%, rgba(0, 207, 255, 0.04) 0%, rgba(0, 207, 255, 0) 74%),
+    radial-gradient(ellipse 96% 48% at 50% 110%, rgba(4, 16, 40, 0.45) 0%, rgba(4, 16, 40, 0) 74%);
 }
 
 html[data-atmosphere="end"] .universe-atmosphere {
@@ -142,24 +142,36 @@ html[data-atmosphere="end"] .universe-atmosphere {
 
 .orb {
   position: absolute;
-  border-radius: 50%;
   pointer-events: none;
 }
 
 .orb-1 {
-  width: 480px;
-  height: 320px;
-  bottom: 12%;
-  left: -12%;
-  background: radial-gradient(circle, rgba(10, 79, 255, 0.16), transparent 70%);
+  width: 72vw;
+  height: 56vw;
+  max-width: 920px;
+  max-height: 720px;
+  bottom: -18%;
+  left: -22%;
+  background: radial-gradient(
+    ellipse at 42% 48%,
+    rgba(10, 79, 255, 0.12) 0%,
+    rgba(10, 79, 255, 0.05) 32%,
+    rgba(10, 79, 255, 0) 72%
+  );
 }
 
 .orb-2 {
-  width: 420px;
-  height: 360px;
-  top: 30%;
-  right: -14%;
-  background: radial-gradient(circle, rgba(0, 180, 210, 0.1), transparent 70%);
+  width: 58vw;
+  height: 50vw;
+  max-width: 780px;
+  max-height: 640px;
+  top: 8%;
+  right: -20%;
+  background: radial-gradient(
+    ellipse at 58% 46%,
+    rgba(0, 180, 210, 0.07) 0%,
+    rgba(0, 180, 210, 0) 70%
+  );
 }
 
 img {
@@ -558,9 +570,9 @@ main,
   z-index: 0;
   background: radial-gradient(
     46% 42% at var(--hx, 72%) var(--hy, 38%),
-    rgba(10, 79, 255, 0.18),
-    rgba(62, 198, 232, 0.06) 38%,
-    transparent 68%
+    rgba(10, 79, 255, 0.16) 0%,
+    rgba(62, 198, 232, 0.05) 36%,
+    rgba(10, 79, 255, 0) 72%
   );
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
@@ -590,7 +602,12 @@ main,
   position: absolute;
   width: 70%;
   height: 70%;
-  background: radial-gradient(circle, rgba(10, 79, 255, 0.16), rgba(0, 180, 210, 0.06) 42%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(10, 79, 255, 0.14) 0%,
+    rgba(0, 180, 210, 0.05) 38%,
+    rgba(10, 79, 255, 0) 74%
+  );
   pointer-events: none;
 }
 
