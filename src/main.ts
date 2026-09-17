@@ -10,6 +10,9 @@ const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-nav]");
 const scrim = document.querySelector("[data-nav-scrim]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+const compact = window.matchMedia("(max-width: 900px)").matches;
 
 const setNavOpen = (open: boolean) => {
   nav?.classList.toggle("is-open", open);
@@ -55,6 +58,11 @@ const syncActiveNav = () => {
 const onScrollFrame = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 8);
   syncActiveNav();
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  document.documentElement.style.setProperty(
+    "--scroll",
+    String(max > 0 ? Math.min(window.scrollY / max, 1) : 0),
+  );
   scrollTick = false;
 };
 
@@ -81,10 +89,6 @@ document.addEventListener("keydown", (event) => {
 nav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => setNavOpen(false));
 });
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-const compact = window.matchMedia("(max-width: 900px)").matches;
 
 const revealEls = [...document.querySelectorAll("[data-reveal]")];
 
@@ -187,3 +191,94 @@ function bindTilt() {
 }
 
 bindTilt();
+
+function bindSpotlight() {
+  if (reduceMotion || coarsePointer || compact) return;
+
+  document
+    .querySelectorAll<HTMLElement>(".card, .sector, .company-card, .contact-card, .tech-grid span")
+    .forEach((el) => {
+      el.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          el.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        },
+        { passive: true },
+      );
+    });
+}
+
+bindSpotlight();
+
+function splitHeadline() {
+  const heading = document.querySelector<HTMLElement>(".hero h1");
+  if (!heading || reduceMotion) return;
+  const raw = heading.textContent?.trim();
+  if (!raw) return;
+  const words = raw.split(/\s+/);
+
+  heading.textContent = "";
+  heading.classList.add("is-split");
+  heading.removeAttribute("data-in");
+  words.forEach((word, index) => {
+    const span = document.createElement("span");
+    span.className = "word";
+    if (/^soluções/i.test(word)) span.classList.add("gradient-word");
+    span.style.setProperty("--i", String(index));
+    span.textContent = word;
+    heading.append(span);
+    if (index < words.length - 1) heading.append(" ");
+  });
+}
+
+function staggerChildren() {
+  document.querySelectorAll(".tech-grid").forEach((grid) => {
+    grid.querySelectorAll<HTMLElement>("span").forEach((el, index) => {
+      el.style.setProperty("--i", String(index));
+    });
+  });
+  document.querySelectorAll(".pills").forEach((group) => {
+    group.querySelectorAll<HTMLElement>(".pill").forEach((el, index) => {
+      el.style.setProperty("--i", String(index));
+    });
+  });
+}
+
+function bindRipple() {
+  if (reduceMotion) return;
+
+  document.querySelectorAll<HTMLElement>(".btn").forEach((el) => {
+    el.addEventListener("pointerdown", (event) => {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.4;
+      const ripple = document.createElement("span");
+      ripple.className = "btn-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      el.append(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+  });
+}
+
+function bindHeroSpot() {
+  if (reduceMotion || coarsePointer || compact) return;
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      document.documentElement.style.setProperty("--hx", `${(event.clientX / window.innerWidth) * 100}%`);
+      document.documentElement.style.setProperty("--hy", `${(event.clientY / window.innerHeight) * 100}%`);
+    },
+    { passive: true },
+  );
+}
+
+splitHeadline();
+staggerChildren();
+bindRipple();
+bindHeroSpot();
