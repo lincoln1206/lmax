@@ -1,9 +1,17 @@
 import "./styles.css";
 
 document.documentElement.classList.add("js");
-void import("./universe/mount").then(({ mountUniverse }) => {
-  mountUniverse(document.getElementById("universe"));
-});
+const bootStarfield = () => {
+  void import("./universe/starfield").then(({ mountStarfield }) => {
+    mountStarfield(document.getElementById("universe"));
+  });
+};
+
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(bootStarfield, { timeout: 800 });
+} else {
+  window.setTimeout(bootStarfield, 120);
+}
 
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");

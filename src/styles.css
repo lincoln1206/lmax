@@ -66,7 +66,6 @@ body.nav-open {
 .universe,
 .universe-veil,
 .universe-atmosphere,
-.universe-grain,
 .universe-orbs {
   position: fixed;
   inset: 0;
@@ -75,11 +74,22 @@ body.nav-open {
 
 .universe {
   z-index: var(--z-bg);
+  background-color: #020617;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(232, 241, 255, 0.55), transparent),
+    radial-gradient(1.4px 1.4px at 28% 64%, rgba(142, 200, 255, 0.38), transparent),
+    radial-gradient(1px 1px at 46% 22%, rgba(232, 241, 255, 0.42), transparent),
+    radial-gradient(1.2px 1.2px at 63% 48%, rgba(201, 215, 234, 0.4), transparent),
+    radial-gradient(1px 1px at 78% 16%, rgba(232, 241, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 86% 72%, rgba(142, 200, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 8% 78%, rgba(232, 241, 255, 0.36), transparent),
+    radial-gradient(1px 1px at 34% 86%, rgba(201, 215, 234, 0.3), transparent),
+    radial-gradient(1.3px 1.3px at 54% 8%, rgba(232, 241, 255, 0.48), transparent),
+    radial-gradient(1px 1px at 71% 91%, rgba(232, 241, 255, 0.34), transparent);
 }
 
 .universe-veil,
 .universe-atmosphere,
-.universe-grain,
 .universe-orbs {
   z-index: var(--z-fx);
 }
@@ -111,12 +121,11 @@ html[data-atmosphere="end"] .universe-veil {
     radial-gradient(ellipse 58% 62% at 92% 24%, rgba(0, 170, 210, 0.045), transparent 70%),
     radial-gradient(ellipse 90% 42% at 48% 108%, rgba(4, 16, 40, 0.55), transparent 68%);
   opacity: 0.9;
-  transition: opacity 1.6s ease, filter 1.6s ease;
+  transition: opacity 1.6s ease;
 }
 
 html[data-atmosphere="mid"] .universe-atmosphere {
   opacity: 1;
-  filter: saturate(1.05);
 }
 
 html[data-atmosphere="cases"] .universe-atmosphere {
@@ -131,16 +140,9 @@ html[data-atmosphere="end"] .universe-atmosphere {
   opacity: 0.55;
 }
 
-.universe-grain {
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(160px);
   pointer-events: none;
 }
 
@@ -149,8 +151,7 @@ html[data-atmosphere="end"] .universe-atmosphere {
   height: 320px;
   bottom: 12%;
   left: -12%;
-  background: rgba(10, 79, 255, 0.1);
-  animation: orb-drift 28s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(10, 79, 255, 0.16), transparent 70%);
 }
 
 .orb-2 {
@@ -158,16 +159,7 @@ html[data-atmosphere="end"] .universe-atmosphere {
   height: 360px;
   top: 30%;
   right: -14%;
-  background: rgba(0, 180, 210, 0.07);
-  animation: orb-drift-2 34s ease-in-out infinite;
-}
-
-.orb-3 {
-  width: 360px;
-  height: 240px;
-  bottom: 4%;
-  left: 32%;
-  background: rgba(7, 31, 69, 0.18);
+  background: radial-gradient(circle, rgba(0, 180, 210, 0.1), transparent 70%);
 }
 
 img {
@@ -277,7 +269,7 @@ main,
 
 .header.is-scrolled {
   background: rgba(2, 6, 23, 0.92);
-  backdrop-filter: blur(22px) saturate(1.12);
+  backdrop-filter: blur(12px);
   border-bottom-color: var(--line);
   box-shadow:
     var(--glass-edge),
@@ -613,12 +605,10 @@ main,
   font-size: clamp(2.35rem, 5vw, 4.15rem);
   max-width: 13ch;
   letter-spacing: -0.05em;
-  perspective: 800px;
 }
 
 .hero h1 .word {
   display: inline-block;
-  will-change: transform, filter, opacity;
 }
 
 .hero h1 .gradient-word {
@@ -657,6 +647,8 @@ main,
   z-index: 2;
   padding: 104px 0;
   scroll-margin-top: 88px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }
 
 #contato {
@@ -1225,22 +1217,15 @@ dd {
 
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(28px) scale(0.985);
-  filter: blur(8px);
+  transform: translateY(16px);
   transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html.js [data-reveal].is-exit-up {
-  transform: translateY(-22px) scale(0.99);
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 html.js .hero-copy[data-reveal] {
@@ -1251,18 +1236,15 @@ html.js .hero-copy[data-reveal] {
 
 html.js .hero-copy [data-in] {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(6px);
+  transform: translateY(12px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.js .hero-copy.is-visible [data-in] {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 html.js .hero-copy.is-visible [data-in]:nth-child(1) { transition-delay: 0.08s; }
@@ -1273,17 +1255,14 @@ html.js .hero-copy.is-visible [data-in]:nth-child(4) { transition-delay: 0.72s; 
 html.js .hero-copy.is-visible h1[data-in] {
   opacity: 1;
   transform: none;
-  filter: none;
   transition: none;
 }
 
 html.js .hero h1.is-split .word {
   opacity: 0;
-  transform: translateY(22px) rotateX(14deg);
-  filter: blur(8px);
-  transform-origin: 50% 80%;
-  animation: word-in 0.78s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(0.18s + var(--i, 0) * 0.075s);
+  transform: translateY(10px);
+  animation: word-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
 }
 
 .cards > [data-reveal] {
@@ -1317,13 +1296,11 @@ html.js .pills[data-reveal].is-visible .pill {
 @keyframes intro {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
-    filter: blur(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -1331,7 +1308,6 @@ html.js .pills[data-reveal].is-visible .pill {
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -1344,18 +1320,6 @@ html.js .pills[data-reveal].is-visible .pill {
     transform: scale(1);
     opacity: 0;
   }
-}
-
-@keyframes orb-drift {
-  0%,
-  100% { transform: translate(0, 0); }
-  50% { transform: translate(8%, -10%); }
-}
-
-@keyframes orb-drift-2 {
-  0%,
-  100% { transform: translate(0, 0); }
-  50% { transform: translate(-10%, 8%); }
 }
 
 @media (max-width: 1100px) {
@@ -1501,10 +1465,6 @@ html.js .pills[data-reveal].is-visible .pill {
   .sector:hover,
   .tech-grid span:hover {
     transform: none;
-  }
-
-  .universe-grain {
-    opacity: 0.02;
   }
 
   .card,

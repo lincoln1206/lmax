@@ -8,7 +8,7 @@ export default defineConfig({
   appType: "mpa",
   build: {
     cssMinify: true,
-    chunkSizeWarningLimit: 1400,
+    chunkSizeWarningLimit: 500,
     rollupOptions: {
       input: {
         main: resolve(root, "index.html"),

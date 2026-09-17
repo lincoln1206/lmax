@@ -2,9 +2,17 @@ import "./styles.css";
 
 document.documentElement.classList.add("js");
 
-void import("./universe/mount").then(({ mountUniverse }) => {
-  mountUniverse(document.getElementById("universe"));
-});
+const bootStarfield = () => {
+  void import("./universe/starfield").then(({ mountStarfield }) => {
+    mountStarfield(document.getElementById("universe"));
+  });
+};
+
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(bootStarfield, { timeout: 800 });
+} else {
+  window.setTimeout(bootStarfield, 120);
+}
 
 const header = document.querySelector("[data-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
@@ -96,17 +104,12 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        const el = entry.target;
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          el.classList.remove("is-exit-up");
-        } else {
-          el.classList.remove("is-visible");
-          el.classList.toggle("is-exit-up", entry.boundingClientRect.top < 0);
-        }
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       }
     },
-    { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
   );
 
   revealEls.forEach((el) => observer.observe(el));
@@ -268,11 +271,21 @@ function bindRipple() {
 function bindHeroSpot() {
   if (reduceMotion || coarsePointer || compact) return;
 
+  let frame = 0;
+  let nextX = 72;
+  let nextY = 38;
+
   window.addEventListener(
     "pointermove",
     (event) => {
-      document.documentElement.style.setProperty("--hx", `${(event.clientX / window.innerWidth) * 100}%`);
-      document.documentElement.style.setProperty("--hy", `${(event.clientY / window.innerHeight) * 100}%`);
+      nextX = (event.clientX / window.innerWidth) * 100;
+      nextY = (event.clientY / window.innerHeight) * 100;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty("--hx", `${nextX}%`);
+        document.documentElement.style.setProperty("--hy", `${nextY}%`);
+        frame = 0;
+      });
     },
     { passive: true },
   );
